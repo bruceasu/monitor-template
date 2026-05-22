@@ -1,0 +1,8 @@
+/opt/myapp/logs/*-watchdog.log {
+    daily
+    rotate 14
+    compress
+    missingok
+    notifempty
+    copytruncate
+}

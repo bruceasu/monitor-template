@@ -1,0 +1,37 @@
+[Unit]
+Description=My Spring Boot App
+After=network.target
+
+[Service]
+
+Type=simple
+
+User=ec2-user
+
+WorkingDirectory=/opt/myapp
+
+ExecStart=/usr/bin/java \
+  -Xms512m \
+  -Xmx1024m \
+  -XX:+HeapDumpOnOutOfMemoryError \
+  -XX:HeapDumpPath=/opt/myapp/dumps \
+  -jar app.jar
+
+SuccessExitStatus=143
+
+Restart=always
+RestartSec=10
+
+TimeoutStopSec=40
+
+KillSignal=SIGTERM
+
+StandardOutput=journal
+StandardError=journal
+
+LimitNOFILE=65535
+
+Environment=SPRING_PROFILES_ACTIVE=prod
+
+[Install]
+WantedBy=multi-user.target

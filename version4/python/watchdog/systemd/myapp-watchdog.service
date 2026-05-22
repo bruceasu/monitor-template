@@ -1,0 +1,16 @@
+[Unit]
+Description=MyApp Watchdog
+After=network.target myapp.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/apps/myapp/watchdog
+
+ExecStart=/usr/bin/python3 /opt/apps/myapp/watchdog/watchdog.py
+
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target

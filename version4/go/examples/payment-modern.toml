@@ -1,0 +1,27 @@
+name = "payment"
+mode = "modern"
+restart_command = "systemctl restart payment"
+check_interval = 15
+failure_threshold = 3
+
+[process]
+keyword = "payment.jar"
+
+[port]
+enabled = true
+host = "127.0.0.1"
+port = 8080
+
+[http]
+enabled = true
+url = "http://127.0.0.1:8080/actuator/health/liveness"
+timeout_seconds = 3
+
+[policy]
+restart_cooldown = 60
+max_restart_per_hour = 5
+
+[cleanup]
+app_home = "/opt/apps/payment"
+log_keep_days = 7
+dump_keep_count = 3

@@ -1,0 +1,20 @@
+[Unit]
+Description=MyApp Watchdog
+After=network-online.target myapp.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/myapp/watchdog
+
+ExecStart=/usr/bin/python3 /opt/myapp/watchdog/watchdog.py
+
+Restart=always
+RestartSec=10
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

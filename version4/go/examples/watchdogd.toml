@@ -1,0 +1,6 @@
+listen_addr = "127.0.0.1:8765"
+api_token = ""
+conf_dir = "/opt/watchdog/conf.d"
+runtime_dir = "/opt/watchdog/runtime"
+log_file = "/opt/watchdog/logs/watchdogd.log"
+state_file = "/opt/watchdog/state/services.json"

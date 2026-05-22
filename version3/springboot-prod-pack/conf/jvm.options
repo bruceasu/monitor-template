@@ -1,0 +1,22 @@
+# Compatible baseline for Java 8 through modern LTS versions.
+-server
+-Xms512m
+-Xmx1024m
+-XX:+HeapDumpOnOutOfMemoryError
+-XX:HeapDumpPath=/opt/apps/myapp/dumps
+-XX:+CrashOnOutOfMemoryError
+-Djava.security.egd=file:/dev/urandom
+-Dfile.encoding=UTF-8
+-Duser.timezone=UTC
+
+# Prefer this when Java 8u92+ / Java 11+ is confirmed:
+# -XX:+ExitOnOutOfMemoryError
+
+# G1 is recommended for most Spring Boot services. Confirm on your exact Java 8 build before enabling globally.
+# -XX:+UseG1GC
+# -XX:MaxGCPauseMillis=200
+
+# Useful diagnostics. UnlockCommercialFeatures is not allowed/needed on modern OpenJDK.
+# -XX:+PrintGCDetails
+# -XX:+PrintGCDateStamps
+# -Xloggc:/opt/apps/myapp/logs/gc.log

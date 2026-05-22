@@ -1,0 +1,38 @@
+service:
+  name: myapp
+  restart_command: "sudo systemctl restart myapp"
+  status_command: "systemctl is-active myapp"
+
+maintenance:
+  file: "/opt/myapp/run/myapp.maintenance"
+
+check:
+  mode: "auto"
+  interval_seconds: 15
+  failure_threshold: 3
+
+process:
+  keyword: "app.jar"
+
+pid:
+  file: ""
+
+port:
+  enabled: true
+  host: "127.0.0.1"
+  port: 8080
+
+http:
+  enabled: false
+  url: "http://127.0.0.1:8080/health"
+  timeout_seconds: 3
+  expected_status: 200
+
+restart_policy:
+  cooldown_seconds: 60
+  max_restarts_per_hour: 5
+  fatal_file: "/opt/myapp/run/myapp.watchdog.fatal"
+
+alert:
+  enabled: false
+  webhook_url: ""

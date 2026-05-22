@@ -1,0 +1,13 @@
+[Unit]
+Description=Go Log Rotate Daemon
+After=network.target
+
+[Service]
+Type=simple
+User=root
+ExecStart=/opt/logrotated/logrotated --conf-dir /opt/logrotated/conf.d --interval 30 --listen 127.0.0.1:18082
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,21 @@
+[Unit]
+Description=My Spring Boot App
+After=network.target
+
+[Service]
+Type=simple
+User=ec2-user
+WorkingDirectory=/opt/apps/myapp
+Environment=APP_HOME=/opt/apps/myapp
+ExecStart=/opt/apps/myapp/bin/start.sh
+ExecStop=/opt/apps/myapp/bin/stop.sh
+ExecStartPost=/bin/sh -c '/opt/apps/myapp/bin/cleanup-oom.sh || true'
+Restart=always
+RestartSec=15
+KillSignal=SIGTERM
+TimeoutStopSec=45
+SuccessExitStatus=143
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

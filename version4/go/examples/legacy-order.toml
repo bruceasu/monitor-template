@@ -1,0 +1,25 @@
+name = "legacy-order"
+mode = "legacy"
+restart_command = "systemctl restart legacy-order"
+check_interval = 15
+failure_threshold = 3
+
+[process]
+keyword = "legacy-order.jar"
+
+[port]
+enabled = true
+host = "127.0.0.1"
+port = 9000
+
+[http]
+enabled = false
+
+[policy]
+restart_cooldown = 60
+max_restart_per_hour = 5
+
+[cleanup]
+app_home = "/opt/apps/legacy-order"
+log_keep_days = 7
+dump_keep_count = 3

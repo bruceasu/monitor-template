@@ -1,0 +1,14 @@
+[Unit]
+Description=Watchdogd Lightweight Runtime Manager
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/watchdog
+ExecStart=/opt/watchdog/watchdogd --config /opt/watchdog/watchdogd.toml
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target

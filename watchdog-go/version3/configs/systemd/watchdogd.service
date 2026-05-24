@@ -1,0 +1,18 @@
+[Unit]
+Description=watchdogd Runtime Control Plane
+After=network.target
+
+[Service]
+Type=simple
+User=root
+ExecStart=/opt/watchdog/bin/watchdogd \
+  --conf-dir /opt/watchdog/conf.d \
+  --runtime-dir /opt/watchdog/runtime \
+  --state-file /opt/watchdog/state/services.json \
+  --listen 127.0.0.1:18080 \
+  --log-file /opt/watchdog/logs/watchdogd.log
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
